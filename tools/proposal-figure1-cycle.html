@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+body{margin:0;background:#fff;font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;color:#1a2030}
+svg{display:block}
+.h{font:700 19px Inter,Arial,sans-serif;fill:#1a2030}
+.s{font:500 15px Inter,Arial,sans-serif;fill:#3c4558}
+.l{font:500 13.5px Inter,Arial,sans-serif;fill:#0d6b5f}
+.t{font:600 15px Inter,Arial,sans-serif;fill:#fff}
+.ts{font:500 13.5px Inter,Arial,sans-serif;fill:#e7f3f1}
+</style></head><body>
+<svg id="fig" width="1000" height="420" viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d6b5f"/></marker></defs>
+ <!-- three stages -->
+ <g>
+  <rect x="20" y="40" width="270" height="202" rx="14" fill="#f4f6f9" stroke="#c9d0db" stroke-width="1.5"/>
+  <text class="h" x="40" y="74">Preparation</text><text class="s" x="40" y="96" style="fill:#7a8294">before class</text>
+  <text class="s" x="40" y="132">Preview (existing materials)</text>
+  <text class="s" x="40" y="160">Interactive check-in</text>
+  <text class="s" x="40" y="188">Customised review of</text>
+  <text class="s" x="40" y="208">each student's mistakes</text>
+ </g>
+ <g>
+  <rect x="365" y="40" width="270" height="202" rx="14" fill="#f4f6f9" stroke="#c9d0db" stroke-width="1.5"/>
+  <text class="h" x="385" y="74">Participation</text><text class="s" x="385" y="96" style="fill:#7a8294">in class</text>
+  <text class="s" x="385" y="132">Draw, with an automatic</text>
+  <text class="s" x="385" y="152">check for big mistakes</text>
+  <text class="s" x="385" y="180">Anonymous peer feedback</text>
+  <text class="s" x="385" y="208">Immersive group task</text>
+ </g>
+ <g>
+  <rect x="710" y="40" width="270" height="202" rx="14" fill="#f4f6f9" stroke="#c9d0db" stroke-width="1.5"/>
+  <text class="h" x="730" y="74">Practice</text><text class="s" x="730" y="96" style="fill:#7a8294">after class</text>
+  <text class="s" x="730" y="132">Catch-up on what the</text>
+  <text class="s" x="730" y="152">check-in showed</text>
+  <text class="s" x="730" y="180">Real-world task, AI tutor</text>
+  <text class="s" x="730" y="200">first helps, then steps back</text>
+  <text class="s" x="730" y="222" style="font-weight:600;fill:#1a2030">Final part on their own</text>
+ </g>
+ <!-- arrows between stages -->
+ <line x1="292" y1="135" x2="361" y2="135" stroke="#0d6b5f" stroke-width="2.5" marker-end="url(#a)"/>
+ <line x1="637" y1="135" x2="706" y2="135" stroke="#0d6b5f" stroke-width="2.5" marker-end="url(#a)"/>
+ <!-- loop back -->
+ <path d="M845 244 V275 Q845 290 830 290 H170 Q155 290 155 275 V236" fill="none" stroke="#0d6b5f" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#a)"/>
+ <text class="l" x="500" y="282" text-anchor="middle">the final task is the diagnostic for the next lesson's check-in and review</text>
+ <text class="l" x="327" y="125" text-anchor="middle" style="font-size:12.5px"></text>
+ <!-- teacher view -->
+ <rect x="20" y="320" width="960" height="76" rx="14" fill="#0d6b5f"/>
+ <text class="t" x="500" y="350" text-anchor="middle">Teacher view, through all three stages</text>
+ <text class="ts" x="500" y="376" text-anchor="middle">the whole class's answers overlaid in one picture, right and wrong in colour, with statistics</text>
+ <line x1="155" y1="300" x2="155" y2="318" stroke="#9aa3b5" stroke-width="2" stroke-dasharray="3 4"/>
+ <line x1="500" y1="244" x2="500" y2="270" stroke="#9aa3b5" stroke-width="2" stroke-dasharray="3 4"/>
+ <line x1="500" y1="292" x2="500" y2="318" stroke="#9aa3b5" stroke-width="2" stroke-dasharray="3 4"/>
+ <line x1="930" y1="244" x2="930" y2="318" stroke="#9aa3b5" stroke-width="2" stroke-dasharray="3 4"/>
+</svg></body></html>
