@@ -1,4 +1,4 @@
-// learn.phylab.uk — Before class, step 2 (Learn): catching up on what the check-in showed.
+// learn.phylab.uk — Before class, step 2 (Review): catching up on what the check-in showed.
 // For every check-in question there is supplementary knowledge prepared in advance (below), a note for each
 // kind of mistake the marking rules can name, and a worked solution built from the student's own numbers
 // (the solution() of each question in /before/checkin.js). After submitting, the page shows these for the
@@ -152,7 +152,7 @@ export function buildLearn({ head, rows, detail, wrap, onOpen = () => {} }) {
   const todo = detail.filter((r) => !r.ok), done = detail.filter((r) => r.ok);
   const number = (r) => detail.indexOf(r) + 1;
   head.innerHTML = `
-    <h1>Learn</h1>
+    <h1>Review</h1>
     <p class="intro">${todo.length
       ? `The check-in showed ${todo.length === 1 ? "one thing" : `${todo.length} things`} to catch up on before class. For each one: what went wrong in your answer, the knowledge it needs, and a worked solution with your own numbers.`
       : "You answered every question correctly, so there is nothing you need to catch up on. The worked solutions are below if you want to compare your reasoning."}</p>

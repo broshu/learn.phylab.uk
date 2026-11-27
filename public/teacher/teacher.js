@@ -43,6 +43,7 @@ const PARTS = {
       import("/after/sample.js"), import("/after/teach.js"), import("/after/hunt.js"),
     ]);
     const cls = makeClass();
+    try { const { startCatchup } = await import("/after/catchup.js"); await startCatchup({ student: $("cuStudent"), teacher: $("cuTeacher"), rec }); } catch (e) { fail($("cuTeacher"), e); }
     try { startTeach({ student: $("teachStudent"), teacher: $("teachTeacher"), rec, cls }); } catch (e) { fail($("teachTeacher"), e); }
     try { startHunt({ student: $("huntStudent"), teacher: $("huntTeacher"), rec, cls }); } catch (e) { fail($("huntTeacher"), e); }
   },

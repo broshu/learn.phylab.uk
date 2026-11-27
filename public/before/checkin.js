@@ -268,6 +268,12 @@ function forceInField() {
   };
 }
 
+// ---------- parallel versions ----------
+/** Makers of each check-in question. Each call gives a new version of the same question (new numbers or layout),
+ *  so After class can set a parallel question on a topic a student missed. */
+export const MAKERS = { vectors: vectorSum, pointField: pointChargeField, coulomb, force: forceInField, rod: rodGravity };
+export const CHECK_ORDER = ["vectors", "pointField", "coulomb", "force", "rod"];
+
 // ---------- the page ----------
 /**
  * Runs the check-in inside the current page, which must contain elements with the ids

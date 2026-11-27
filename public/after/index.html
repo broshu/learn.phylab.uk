@@ -91,8 +91,9 @@
   <div class="row colhead">
     <div class="scol"><span class="role">Student</span>
   <ol id="stepper">
-    <li><button type="button" data-go="teach"><b>1</b><span>Learn to hunt</span></button></li>
-    <li><button type="button" data-go="hunt"><b>2</b><span>The hunt</span></button></li>
+    <li><button type="button" data-go="catchup"><b>1</b><span>Catch-up</span></button></li>
+    <li><button type="button" data-go="teach"><b>2</b><span>Learn to hunt</span></button></li>
+    <li><button type="button" data-go="hunt"><b>3</b><span>The hunt</span></button></li>
   </ol></div>
     <div class="tcol"><span class="role t">Teacher back end</span><span class="txt">hidden from students</span><a href="/teacher/#after" target="_blank" rel="opener">full page</a></div>
   </div>
@@ -100,7 +101,21 @@
 
 <div class="demo">
 
-<!-- 1 · THE MOTHER TEACHES (with help) -->
+<!-- 1 · CATCH-UP: a new question on each check-in topic the student missed -->
+<section class="step" id="s-catchup">
+  <div class="row">
+    <div class="scol">
+      <span class="tag">Before the task</span>
+      <h1>Catch-up</h1>
+      <p class="intro">Before class, the review explained what your check-in showed you had not yet got right. Here is one new question on each of those topics, to see whether it is secure now. At most three, and none if your check-in was all right.</p>
+      <div id="cuStudent"></div>
+      <div class="nav"><a class="btn ghost" href="/during/">In class</a><button class="btn" data-next="teach">Next: learn to hunt</button></div>
+    </div>
+    <aside class="tcol tend"><div class="card tcard" id="cuTeacher"></div><button type="button" class="btn reset-demo" title="Clear the answers saved in this browser and start again">Reset demo</button></aside>
+  </div>
+</section>
+
+<!-- 2 · THE MOTHER TEACHES (with help) -->
 <section class="step" id="s-teach">
   <div class="row">
     <div class="scol">
@@ -109,13 +124,13 @@
       <p class="intro">You are a young platypus. Under water you shut your eyes, ears and nostrils, and find food with your bill, which feels the weak electric fields that living prey give off. Before your first hunt, your mother shows you what the field of a shrimp looks like. In this part you may ask her for help.</p>
       <div id="teachStudent"></div>
       <p class="muted small" style="margin:14px 0 0">The model: a shrimp is treated as an electric dipole and the bill as reading the field at one point. A real platypus also uses touch receptors in its bill, and the shrimp's dipole moment is a value chosen for this game. The sensitivity of the bill, about 50 &micro;V/cm, is a measured value (Scheich et al., <em>Nature</em> 319, 1986).</p>
-      <div class="nav"><a class="btn ghost" href="/during/">In class</a><button class="btn" data-next="hunt">Next: the hunt</button></div>
+      <div class="nav"><button class="btn ghost" data-next="catchup">Back</button><button class="btn" data-next="hunt">Next: the hunt</button></div>
     </div>
     <aside class="tcol tend"><div class="card tcard" id="teachTeacher"></div><button type="button" class="btn reset-demo" title="Clear the answers saved in this browser and start again">Reset demo</button></aside>
   </div>
 </section>
 
-<!-- 2 · THE HUNT, unaided: find it, get behind it, how far -->
+<!-- 3 · THE HUNT, unaided: find it, get behind it, how far -->
 <section class="step" id="s-hunt">
   <div class="row">
     <div class="scol">
@@ -124,7 +139,8 @@
       <p class="intro">From here on your mother does not help. The water is murky and a shrimp is hiding in the silt. Find it from its field; then you swim round behind its tail, work out how far away it is, and strike. A mistake at any point and it gets away; you go home, your mother explains what went wrong, and you try another shrimp.</p>
       <div id="huntStudent"></div>
       <p class="muted small" style="margin:14px 0 0">In the full lesson a second project follows this one: the young platypus has to dodge lightning in a thunderstorm.</p>
-      <div class="nav"><button class="btn ghost" data-next="teach">Back</button><a class="btn" href="/before/">Back to before class</a></div>
+      <div class="card" style="margin-top:16px"><p style="margin:0"><strong>The cycle closes here.</strong> What each student did on this task, done without help, goes into the next lesson: it decides which questions their next check-in includes and what their next review covers. The teacher sees the same results beside the next lecture.</p></div>
+      <div class="nav"><button class="btn ghost" data-next="teach">Back</button><a class="btn" href="/before/">Next lesson's check-in</a></div>
     </div>
     <aside class="tcol tend"><div id="huntTeacher" class="tstack"></div><button type="button" class="btn reset-demo" title="Clear the answers saved in this browser and start again">Reset demo</button></aside>
   </div>

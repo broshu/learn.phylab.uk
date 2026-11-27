@@ -1,15 +1,16 @@
 // learn.phylab.uk — After class (/after/): a young platypus learns to hunt.
-// 1 the mother teaches (help allowed), 2 the hunt, without help: find the shrimp, get behind it, work out how far it is.
+// 1 catch-up on what the check-in missed, 2 the mother teaches (help allowed), 3 the hunt, without help: find the shrimp, get behind it, work out how far it is.
 // Same demonstration layout as the other parts: student on the left, teacher back end on the right.
 import { openRecord, resetButtons } from "/assets/record.js";
 import { makeClass } from "/after/sample.js";
 import { startTeach } from "/after/teach.js";
 import { startHunt } from "/after/hunt.js";
+import { startCatchup } from "/after/catchup.js";
 
 const rec = openRecord("after");
-const ORDER = ["teach", "hunt"];
+const ORDER = ["catchup", "teach", "hunt"];
 let state = rec.get("state");
-if (!state || !ORDER.includes(state.step)) state = { step: "teach" };
+if (!state || !ORDER.includes(state.step)) state = { step: "catchup" };
 const $ = (id) => document.getElementById(id);
 
 function show(step, log = true) {
@@ -26,6 +27,7 @@ document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click"
 document.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => show(b.dataset.next)));
 
 const cls = makeClass();
+startCatchup({ student: $("cuStudent"), teacher: $("cuTeacher"), rec });
 startTeach({ student: $("teachStudent"), teacher: $("teachTeacher"), rec, cls });
 startHunt({ student: $("huntStudent"), teacher: $("huntTeacher"), rec, cls });
 show(state.step, true);

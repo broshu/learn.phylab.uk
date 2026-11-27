@@ -100,7 +100,7 @@
     <div class="scol"><span class="role">Student</span>
   <ol id="stepper">
     <li><button type="button" data-go="check"><b>1</b><span>Check-in</span></button></li>
-    <li><button type="button" data-go="learn"><b>2</b><span>Learn</span></button></li>
+    <li><button type="button" data-go="learn"><b>2</b><span>Review</span></button></li>
   </ol></div>
     <div class="tcol"><span class="role t">Teacher back end</span><span class="txt">hidden from students</span><a href="/teacher/" target="_blank" rel="opener">full page</a></div>
   </div>
@@ -126,7 +126,7 @@
           <span class="muted small" id="left" style="margin-right:10px"></span>
           <button class="btn" id="submit">Submit answers</button>
           <button class="btn ghost" id="again" hidden>Try again with new numbers</button>
-          <button class="btn" id="toLearn" hidden>Go to Learn</button>
+          <button class="btn" id="toLearn" hidden>Go to Review</button>
         </span>
       </div>
       <div id="result" hidden></div>
@@ -138,15 +138,15 @@
 <!-- 2 · LEARN -->
 <section class="step solo" id="s-learn">
   <div class="row">
-    <div class="scol" id="learnHead"><h1>Learn</h1></div>
+    <div class="scol" id="learnHead"><h1>Review</h1></div>
     <aside class="tcol"></aside>
   </div>
   <div id="learnRows"></div>
   <div class="row" id="learnEmpty">
     <div class="scol"><div class="card">
-      <p style="margin:0 0 6px"><strong>Learn is built from the check-in answers.</strong></p>
+      <p style="margin:0 0 6px"><strong>Review is built from the check-in answers.</strong></p>
       <p class="muted small" style="margin:0 0 12px">After a student submits the check-in, this step goes through each question that was not right, with knowledge and a worked solution for that student's own numbers. Questions may be left blank.</p>
-      <button class="btn small" id="submitNow">Submit the check-in as it is and show Learn</button>
+      <button class="btn small" id="submitNow">Submit the check-in as it is and show Review</button>
     </div></div>
     <aside class="tcol"></aside>
   </div>
