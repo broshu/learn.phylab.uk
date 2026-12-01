@@ -1,6 +1,7 @@
 // learn.phylab.uk Worker
 // Static pages come from public/. Only /, /api/* and old addresses run through this code.
 import { handleAI } from "./ai.js";
+import { withCounter, hit } from "./visit.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -14,8 +15,10 @@ export default {
     // the bare address opens straight on the lesson: Before class, step 1 (the check-in), without a home page first
     if (url.pathname === "/") {
       const page = await env.ASSETS.fetch(new Request(url.origin + "/before/", request));
-      return new Response(page.body, page);
+      return withCounter(request, new Response(page.body, page));
     }
+
+    if (url.pathname === "/__hit") return hit(request, env);
 
     if (url.pathname === "/api/health") {
       return Response.json({ ok: true, site: "learn.phylab.uk", time: new Date().toISOString() });
@@ -29,6 +32,6 @@ export default {
       return Response.json({ error: "not found" }, { status: 404 });
     }
 
-    return env.ASSETS.fetch(request);
+    return withCounter(request, await env.ASSETS.fetch(request));
   },
 };

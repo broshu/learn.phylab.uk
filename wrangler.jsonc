@@ -8,11 +8,14 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/", "/api/*", "/in-class", "/in-class/*"]
+    // pages (/, /*/, /*.html) run through the Worker so each opening can be counted (see src/visit.js); script and image files skip it
+    "run_worker_first": ["/", "/api/*", "/__hit", "/in-class", "/in-class/*", "/*/", "/*.html"]
   },
   "routes": [
     { "pattern": "learn.phylab.uk", "custom_domain": true }
   ],
+  // every page opening is written to the shared "visits" dataset, which stats.phylab.uk reads (90 days kept)
+  "analytics_engine_datasets": [{ "binding": "VISITS", "dataset": "visits" }],
   "observability": { "enabled": true },
   // AI: Llama 3.3 70B on Workers AI, called by src/ai.js (the mother platypus, and the lecturer's note in the teacher view)
   "ai": { "binding": "AI" },
